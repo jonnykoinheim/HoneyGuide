@@ -1,0 +1,20 @@
+from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    path("", views.dashboard, name="dashboard"),
+    path("api/pulse/", views.pulse, name="pulse"),
+    path("leads/", views.leads, name="leads"),
+    path("leads/upload/", views.leads_upload, name="leads_upload"),
+    path("leads/<int:pk>/", views.lead_detail, name="lead_detail"),
+    path("leads/<int:pk>/outcome/", views.lead_outcome, name="lead_outcome"),
+    path("leads/<int:pk>/sale/", views.mark_sale, name="mark_sale"),
+    path("calendar/", views.calendar_view, name="calendar"),
+    path("appointments/<int:pk>/", views.appointment_detail, name="appointment_detail"),
+    path("working/", views.working, name="working"),
+    path("clients/", views.clients, name="clients"),
+    path("clients/<int:pk>/", views.client_detail, name="client_detail"),
+    path("collecting/", views.collections, name="collections"),
+    path("collecting/<int:pk>/", views.collection_update, name="collection_update"),
+]
